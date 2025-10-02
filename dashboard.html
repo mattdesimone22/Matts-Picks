@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Sports Picks Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    h1 { color: #222; }
+    .card { background: #fff; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    a { color: #0066cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>AI Sports Picks Dashboard</h1>
+  <div class="card">
+    <h2>Today's Picks</h2>
+    <pre id="picks">Loading picks...</pre>
+  </div>
+  <script>
+    fetch('picks_today.json')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('picks').innerText = JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        document.getElementById('picks').innerText = 'Error loading picks';
+      });
+  </script>
+</body>
+</html>
